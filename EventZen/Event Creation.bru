@@ -1,0 +1,28 @@
+meta {
+  name: Event Creation
+  type: http
+  seq: 8
+}
+
+get {
+  url: http://localhost:5080/api/event
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJWZW5kb3IiLCJpYXQiOjE3NzQyNDY2NzIsImV4cCI6MTc3NDI1MDI3Mn0.YVQd4DeVbErT837vSfrW-zrn8u7K39dZyjx5c0OLf8w
+}
+
+body:json {
+  {
+    "name": "DJ Night",
+    "eventDateTime": "2026-03-25T18:00:00",
+    "venueId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

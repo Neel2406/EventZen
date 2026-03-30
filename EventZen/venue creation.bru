@@ -1,0 +1,27 @@
+meta {
+  name: venue creation
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:5000/api/venue
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsInJvbGUiOiJBZG1pbiIsImlhdCI6MTc3NDI0NjI0NCwiZXhwIjoxNzc0MjQ5ODQ0fQ.e-2DMNidt5Ocjobkt4LEab2pLj9O0DWCthexx-Qh-1o
+}
+
+body:json {
+  {
+    "name": "Oberoi Grand",
+    "location": "Kolkata"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

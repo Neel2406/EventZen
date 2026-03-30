@@ -1,0 +1,16 @@
+meta {
+  name: To check events
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:5080/api/event
+  body: json
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

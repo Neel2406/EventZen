@@ -1,0 +1,28 @@
+meta {
+  name: check
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://localhost:5080/api/booking
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6MiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVmVuZG9yIiwiaWF0IjoxNzc0MjYyMzc2LCJleHAiOjE3NzQyNjU5NzZ9.5NQ0li4H6WCQBeplMD6aOWqXJS-Rs9-EzkmtYxgpw2k
+}
+
+body:json {
+  {
+    "name": "Food Festival",
+    "eventDateTime": "2026-11-18T13:00:00",
+    "venueId": 6
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

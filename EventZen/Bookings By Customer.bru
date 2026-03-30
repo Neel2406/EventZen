@@ -1,0 +1,26 @@
+meta {
+  name: Bookings By Customer
+  type: http
+  seq: 11
+}
+
+post {
+  url: http://localhost:5080/api/booking
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6MSwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQ3VzdG9tZXIiLCJpYXQiOjE3NzQyNjUyOTEsImV4cCI6MTc3NDI2ODg5MX0.eKERoZDw-TzLaLzLUhgDR6Ctgrm6dWu1SMvHbTqUm2Y
+}
+
+body:json {
+  {
+    "eventId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
