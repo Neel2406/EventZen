@@ -1,0 +1,50 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: eventzen_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: eventzen_db
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: eventzen_backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "5080:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=server=mysql;port=3306;database=eventzen_db;user=root;password=root
+
+  auth:
+    build: ./auth-service
+    container_name: eventzen_auth
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=eventzen_db
+
+  frontend:
+    build: ./frontend
+    container_name: eventzen_frontend
+    depends_on:
+      - backend
+      - auth
+    ports:
+      - "5173:5173"
